@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machinery Ads</title>
+  <link href="css/bootstrap-4.4.1.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <style>
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg d-flex justify-content-between align-items-center p-3">
+<a href="index.html" class="btn btn-sm btn-primary">Buy Ads</a>
+  <div class="d-none d-lg-block flex-grow-1 text-center">
+    <img src="Current Company Logo.png" class="logo mx-auto d-block" alt="Company Logo">
+  </div>
+  <form class="form-inline my-2 my-lg-0 ms-auto">
+    <input id="adSearch" class="form-control mr-sm-2" type="search" placeholder="Search Ads..." aria-label="Search">
+    <button class="btn btn-outline-light my-2 my-sm-0" type="button" onclick="clearSearch()">Clear</button>
+  </form>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container my-5">
+  <h1 class="mb-4 text-center">Machinery Advertisers</h1>
+
+  <div class="row" id="adsContainer">
+
+    <div class="col-md-4 mb-4 ad-card">
+      <div class="card h-100">
+        <img src="images/ad-sample1.jpg" class="card-img-top" alt="Advertiser Logo">
+        <div class="card-body">
+          <h5 class="card-title">Strongest Machines Co.</h5>
+          <p class="card-text">Experts in building and repairing machines with over 20 years of experience.</p>
+          <a href="https://example.com" target="_blank" class="btn btn-primary">Visit Website</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-4 ad-card">
+      <div class="card h-100">
+        <img src="images/ad-sample2.jpg" class="card-img-top" alt="Advertiser Logo">
+        <div class="card-body">
+          <h5 class="card-title">Machine Masters</h5>
+          <p class="card-text">Affordable and durable machine solutions for every need.</p>
+          <a href="https://example.com" target="_blank" class="btn btn-primary">Visit Website</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add more ads here -->
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center py-3">
+  &copy; 2025 Fat Guy - All Rights Reserved
+</footer>
+
+<!-- SCRIPTS -->
+<script src="js/jquery-3.4.1.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap-4.4.1.js"></script>
+
+<script>
+  // Live search function - filter by company name only
+  document.getElementById('adSearch').addEventListener('keyup', function () {
+    let query = this.value.toLowerCase();
+    document.querySelectorAll('.ad-card').forEach(function(card) {
+      let title = card.querySelector('.card-title').innerText.toLowerCase();
+      card.classList.toggle('hidden', !title.includes(query));
+    });
+  });
+
+  function clearSearch() {
+    document.getElementById('adSearch').value = '';
+    document.querySelectorAll('.ad-card').forEach(function(card) {
+      card.classList.remove('hidden');
+    });
+  }
+</script>
+
+</body>
+</html>

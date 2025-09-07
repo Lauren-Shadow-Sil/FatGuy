@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fat Guy Cow Ad Purchase</title>
+  <!-- Bootstrap -->
+  <link href="css/bootstrap-4.4.1.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg d-flex justify-content-between align-items-center p-3">
+ <a href="index.html" class="btn btn-warning">You are buying an ad</a>
+<div class="d-none d-lg-block flex-grow-1 text-center">
+    <img src="Current Company Logo.png" class="logo mx-auto d-block" alt="Company Logo">
+  </div>
+  <form class="form-inline my-2 my-lg-0 ms-auto">
+    <input class="form-control mr-sm-2" type="search" placeholder="Search..." aria-label="Search">
+    <button class="btn btn-outline-light my-2 my-sm-0" type="submit">Search</button>
+  </form>
+</nav>
+
+<main>
+  <div class="container">
+    <h1>Thank you for buying an ad through us!</h1>
+    <h2>You have chosen an ad for the Cows category. If this was a mistake, please click the yellow button at the top.</h2>
+
+    <!-- PayPal Form -->
+    <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+      <!-- Identify your business -->
+      <input type="hidden" name="business" value="wyliecurrent@gmail.com">
+
+      <!-- Specify Buy Now -->
+      <input type="hidden" name="cmd" value="_xclick">
+
+      <!-- Item details -->
+      <input type="hidden" name="item_name" value="Fencing Category Ad">
+      <input type="hidden" name="currency_code" value="USD">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" class="form-control" id="name" name="first_name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" class="form-control" id="email" name="payer_email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address of Workplace</label>
+        <input type="text" class="form-control" id="address" name="address1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="number">Phone Number</label>
+        <input type="text" class="form-control" id="number" name="night_phone_a" required>
+      </div>
+
+      <div class="form-group">
+        <label for="duration">Ad Duration</label>
+        <select class="form-control" id="duration" required>
+          <option value="">Select Duration</option>
+          <option value="100">1 Month - $100</option>
+          <option value="250">3 Months - $250</option>
+          <option value="450">6 Months - $450</option>
+          <option value="850">12 Months - $850</option>
+        </select>
+      </div>
+
+      <input type="hidden" id="payment" name="amount" value="">
+
+      <button type="submit" class="btn btn-success">Proceed to PayPal</button>
+    </form>
+  </div>
+</main>
+	
+<footer class="text-center py-3">
+  &copy; 2025 Fat Guy - All Rights Reserved
+</footer>
+
+
+<!-- JS -->
+<script src="js/jquery-3.4.1.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap-4.4.1.js"></script>
+
+<script>
+// Automatically set payment amount when selecting duration
+document.getElementById('duration').addEventListener('change', function () {
+    document.getElementById('payment').value = this.value;
+});
+</script>
+
+</body>
+</html>
